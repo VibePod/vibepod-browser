@@ -1,0 +1,28 @@
+services:
+  browser:
+    build: .
+    image: vibepod-browser:dev
+    shm_size: 1gb
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${MCP_PORT:-9201}:9201"
+      - "${BIND_ADDRESS:-127.0.0.1}:${NOVNC_PORT:-6080}:6080"
+    environment:
+      USER_UID: ${USER_UID:-1000}
+      USER_GID: ${USER_GID:-1000}
+      SCREEN_SIZE: ${SCREEN_SIZE:-1920x1080x24}
+      BROWSER_NO_SANDBOX: ${BROWSER_NO_SANDBOX:-1}
+      BROWSER_ARGS: ${BROWSER_ARGS:-}
+    volumes:
+      - vibepod-browser-data:/data
+    networks:
+      vibepod:
+        aliases:
+          - vibepod-browser
+
+volumes:
+  vibepod-browser-data:
+
+networks:
+  vibepod:
+    name: ${VIBEPOD_NETWORK:-vibepod-network}
+    external: true

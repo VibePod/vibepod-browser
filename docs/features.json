@@ -1,0 +1,88 @@
+{
+  "features": [
+    {
+      "id": "mcp-endpoint",
+      "name": "MCP endpoint for agents",
+      "description": "BrowserOS neo's MCP server (27 browser tools) reachable from the host and vibepod-network at /mcp on port 9201.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["image", "entrypoint"],
+      "endpoints": ["POST /mcp", "GET /mcp", "DELETE /mcp"],
+      "components": ["entrypoint.sh", "nginx/mcp.conf.template"],
+      "decisions": ["D001", "D007", "D008", "D012"]
+    },
+    {
+      "id": "novnc-view",
+      "name": "Browser GUI via noVNC",
+      "description": "Watch and control the browser in a web page on port 6080, e.g. to sign into sites or take over from an agent.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["image", "entrypoint"],
+      "endpoints": ["GET /vnc.html"],
+      "components": ["entrypoint.sh", "Dockerfile"],
+      "decisions": ["D006", "D012"]
+    },
+    {
+      "id": "persistent-profile",
+      "name": "Persistent profile and logins",
+      "description": "Cookies, logins and BrowserOS session history survive restarts and container recreation in the /data volume; first start skips onboarding.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["entrypoint", "compose"],
+      "components": ["entrypoint.sh", "compose.yml"],
+      "decisions": ["D010", "D011", "D016"]
+    },
+    {
+      "id": "agent-skill",
+      "name": "BrowserOS agent skill",
+      "description": "Upstream SKILL.md that teaches agents how to use the browser's MCP tools, for installation into each agent's skill directory.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["docs"],
+      "components": ["skills/browseros-neo/SKILL.md"],
+      "decisions": ["D014"]
+    },
+    {
+      "id": "compose-setup",
+      "name": "Docker Compose setup",
+      "description": "compose.yml and .env.example that start the browser on vibepod-network with localhost-only ports and a named volume.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["compose"],
+      "components": ["compose.yml", ".env.example"],
+      "decisions": ["D009", "D012", "D017"]
+    },
+    {
+      "id": "health-check",
+      "name": "MCP health check",
+      "description": "Container health reflects whether MCP answers end to end, without leaking MCP sessions.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["image"],
+      "components": ["healthcheck.sh", "Dockerfile"],
+      "decisions": ["D015"]
+    },
+    {
+      "id": "agent-setup-docs",
+      "name": "Agent connection guide",
+      "description": "README snippets for Claude Code, Codex, OpenCode, Gemini CLI and pi, plus the VibePod proxy filter rule.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["docs"],
+      "components": ["README.md"],
+      "decisions": ["D002", "D021"],
+      "outOfScope": ["vibepod-cli auto-wiring of MCP config"]
+    },
+    {
+      "id": "image-publishing",
+      "name": "Image build and publishing",
+      "description": "Pinned, checksum-verified build, published to Docker Hub as vibepod/browser on GitHub releases after a smoke test.",
+      "ticket": null,
+      "status": "released",
+      "scope": ["image", "ci"],
+      "components": ["Dockerfile", ".github/workflows/ci.yml", ".github/workflows/publish-image.yml"],
+      "tests": ["tests/smoke.sh"],
+      "decisions": ["D004", "D005", "D018", "D019", "D020"]
+    }
+  ]
+}

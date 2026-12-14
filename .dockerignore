@@ -1,0 +1,9 @@
+.git
+.github
+docs
+tests
+skills
+*.md
+compose.yml
+.env
+.env.example

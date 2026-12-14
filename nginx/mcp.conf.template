@@ -1,0 +1,37 @@
+# MCP relay: BrowserOS only accepts Host headers naming localhost (DNS-rebinding
+# protection), so requests arriving as vibepod-browser:9201 are rewritten.
+# @MCP_PORT@ and @UPSTREAM@ are filled in by entrypoint.sh.
+worker_processes 1;
+pid /tmp/nginx/nginx.pid;
+error_log stderr warn;
+
+events {
+    worker_connections 256;
+}
+
+http {
+    access_log off;
+    client_body_temp_path /tmp/nginx/body;
+    proxy_temp_path /tmp/nginx/proxy;
+    fastcgi_temp_path /tmp/nginx/fastcgi;
+    uwsgi_temp_path /tmp/nginx/uwsgi;
+    scgi_temp_path /tmp/nginx/scgi;
+
+    server {
+        listen @MCP_PORT@;
+
+        location / {
+            proxy_pass http://@UPSTREAM@;
+            proxy_http_version 1.1;
+            proxy_set_header Host @UPSTREAM@;
+            proxy_set_header Connection "";
+            # Streamable HTTP uses SSE: pass events through as they arrive.
+            proxy_buffering off;
+            proxy_request_buffering off;
+            proxy_cache off;
+            proxy_read_timeout 1h;
+            proxy_send_timeout 1h;
+            client_max_body_size 50m;
+        }
+    }
+}

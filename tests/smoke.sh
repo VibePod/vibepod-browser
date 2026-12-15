@@ -34,7 +34,7 @@ mcp() {  # mcp <session-id|-> <json>  -> prints response body (SSE data stripped
     # non-localhost hosts unless the relay rewrites it.
     headers+=(-H 'Host: vibepod-browser:9201')
     docker exec "$NAME" curl -fsS -D /tmp/h -X POST "${headers[@]}" --data "$2" \
-        http://127.0.0.1:9201/mcp | sed -n 's/^data: //p; /^{/p'
+        http://127.0.0.1:9201/mcp | sed -n -e 's/^data: //p' -e t -e '/^{/p'
 }
 
 echo "== build"
